@@ -1,0 +1,88 @@
+services:
+  db:
+    image: registry.redhat.io/rhel9/postgresql-16:latest
+    restart: unless-stopped
+    environment:
+      POSTGRESQL_DATABASE: ${DB_NAME:-castrapet}
+      POSTGRESQL_USER: ${DB_USER:-castrapet}
+      POSTGRESQL_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    volumes:
+      - dados-db:/var/lib/pgsql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRESQL_USER} -d $${POSTGRESQL_DATABASE}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - interna
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      # Escuta somente no IP interno fixo da rede "borda" (nunca em todas as interfaces).
+      SERVER_ADDRESS: 172.28.1.10
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-castrapet}
+      DB_USER: ${DB_USER:-castrapet}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      CRYPTO_KEY: ${CRYPTO_KEY:?Defina CRYPTO_KEY no arquivo .env}
+      VAGAS_POR_DIA: ${VAGAS_POR_DIA:-30}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrador}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      interna: {}
+      borda:
+        ipv4_address: 172.28.1.10
+
+  proxy:
+    image: registry.redhat.io/ubi9/nginx-124:latest
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+      # fullchain.pem e privkey.pem (certificado válido, ex.: Let's Encrypt)
+      - ./certs:/etc/nginx/certs:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      borda:
+        ipv4_address: 172.28.1.20
+
+volumes:
+  dados-db:
+
+networks:
+  # Sem acesso externo: apenas app <-> banco.
+  interna:
+    internal: true
+  borda:
+    ipam:
+      config:
+        - subnet: 172.28.1.0/24

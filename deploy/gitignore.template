@@ -1,0 +1,21 @@
+# Renomeie este arquivo para .gitignore na raiz do repositório.
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+certs/
+
+# Build
+backend/target/
+*.class
+*.jar
+
+# IDE / sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.bob/
+
+# Logs
+*.log

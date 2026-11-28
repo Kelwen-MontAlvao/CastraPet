@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+certs
+backend/target
+**/*.log
+.idea
+.vscode
+.DS_Store
+.bob

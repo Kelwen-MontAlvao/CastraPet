@@ -1,0 +1,24 @@
+# PostgreSQL local para desenvolvimento (sem Red Hat registry, sem nginx, sem TLS).
+# Uso:  docker compose -f docker-compose.dev.yml up -d
+# Depois rode o backend com SPRING_PROFILES_ACTIVE=dev (ver README).
+# O Flyway cria as tabelas sozinho na primeira subida da aplicação.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: castrapet
+      POSTGRES_USER: castrapet
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD (export DB_PASSWORD=...)}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dados-db-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U castrapet -d castrapet"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dados-db-dev:

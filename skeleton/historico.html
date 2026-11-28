@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus agendamentos - Serviço Social</title>
+  <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+  <header class="site-header" id="cabecalho"></header>
+
+  <main class="container">
+    <h1>Meus agendamentos</h1>
+    <p class="lead">Acompanhe os agendamentos e o resultado do atendimento do seu pet.</p>
+
+    <div id="aviso" class="alerta ok" role="status" hidden>Agendamento realizado com sucesso!</div>
+
+    <div class="abas" role="group" aria-label="Filtrar por espécie">
+      <button type="button" data-filtro="" aria-pressed="true">Todos</button>
+      <button type="button" data-filtro="GATO" aria-pressed="false">Gatos</button>
+      <button type="button" data-filtro="CAO" aria-pressed="false">Cães</button>
+    </div>
+
+    <div id="lista" class="grid cols-2" aria-live="polite"></div>
+    <p><a class="btn" href="/skeleton/agendamento.html">Novo agendamento</a></p>
+  </main>
+
+  <footer class="site-footer">ADS - grupo 7 2025 - Todos os direitos reservados.</footer>
+
+  <script src="/brain/app.js"></script>
+  <script src="/brain/historico.js"></script>
+</body>
+</html>

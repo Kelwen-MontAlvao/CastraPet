@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do veterinário - Serviço Social</title>
+  <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+  <header class="site-header" id="cabecalho"></header>
+
+  <main class="container">
+    <h1>Painel do veterinário</h1>
+    <p class="lead">Fila de atendimento: inicie o atendimento, registre o procedimento e as orientações de pós-operatório.</p>
+
+    <form id="filtros" class="filtros" novalidate>
+      <div class="campo">
+        <label for="f-data">Data</label>
+        <input id="f-data" name="data" type="date">
+      </div>
+      <div class="campo">
+        <label for="f-status">Situação</label>
+        <select id="f-status" name="status">
+          <option value="">Todas</option>
+          <option value="AGENDADO">Agendado</option>
+          <option value="EM_ATENDIMENTO">Em atendimento</option>
+          <option value="CONCLUIDO">Concluído</option>
+          <option value="NAO_APTO">Não apto</option>
+          <option value="CANCELADO">Cancelado</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Filtrar</button>
+      <button type="button" id="hoje" class="btn outline">Hoje</button>
+    </form>
+
+    <div id="msg" role="alert" hidden></div>
+
+    <div class="card">
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <caption class="small muted" id="legenda"></caption>
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Pet</th>
+              <th scope="col">Detalhes</th>
+              <th scope="col">Tutor</th>
+              <th scope="col">Situação</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="fila"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal-fundo" class="modal-fundo" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <h2 id="modal-titulo">Registrar atendimento</h2>
+      <p class="muted small" id="modal-pet"></p>
+      <form id="form-atendimento" novalidate>
+        <div class="linha">
+          <div class="campo">
+            <label for="a-peso">Peso aferido (kg) *</label>
+            <input id="a-peso" name="pesoKg" type="text" inputmode="decimal" maxlength="6" required>
+          </div>
+          <div class="campo">
+            <label for="a-apto">Apto para cirurgia? *</label>
+            <select id="a-apto" name="aptoParaCirurgia" required>
+              <option value="">Selecione...</option>
+              <option value="true">Sim</option>
+              <option value="false">Não</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="a-anestesia">Anestesia</label>
+          <input id="a-anestesia" name="anestesia" type="text" maxlength="200">
+        </div>
+        <div class="campo">
+          <label for="a-medicacao">Medicação</label>
+          <textarea id="a-medicacao" name="medicacao" maxlength="500"></textarea>
+        </div>
+        <div class="campo">
+          <label for="a-intercorrencias">Intercorrências</label>
+          <textarea id="a-intercorrencias" name="intercorrencias" maxlength="1000"></textarea>
+        </div>
+        <div class="campo">
+          <label for="a-orientacoes">Orientações de pós-operatório</label>
+          <textarea id="a-orientacoes" name="orientacoesPosOperatorio" maxlength="1000"></textarea>
+        </div>
+        <div class="campo">
+          <label for="a-obs">Observações</label>
+          <textarea id="a-obs" name="observacoes" maxlength="1000"></textarea>
+        </div>
+        <div class="rodape">
+          <button type="button" id="modal-cancelar" class="btn outline">Fechar</button>
+          <button type="submit" class="btn orange">Finalizar atendimento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">ADS - grupo 7 2025 - Todos os direitos reservados.</footer>
+
+  <script src="/brain/app.js"></script>
+  <script src="/brain/vet.js"></script>
+</body>
+</html>

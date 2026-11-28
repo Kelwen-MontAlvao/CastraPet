@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar castração - Serviço Social</title>
+  <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+  <header class="site-header" id="cabecalho"></header>
+
+  <main class="container medium">
+    <h1>Agendar castração</h1>
+    <p class="lead">Informe os dados do pet e escolha uma data com vagas disponíveis.</p>
+
+    <div class="card">
+      <form id="form-agendamento" novalidate>
+        <h2>Dados do pet</h2>
+        <div class="linha">
+          <div class="campo">
+            <label for="petNome">Nome do pet *</label>
+            <input id="petNome" name="petNome" type="text" maxlength="80" required>
+          </div>
+          <div class="campo">
+            <label for="especie">Espécie *</label>
+            <select id="especie" name="especie" required>
+              <option value="">Selecione...</option>
+              <option value="GATO">Gato</option>
+              <option value="CAO">Cão</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="linha tres">
+          <div class="campo">
+            <label for="sexo">Sexo *</label>
+            <select id="sexo" name="sexo" required>
+              <option value="">Selecione...</option>
+              <option value="FEMEA">Fêmea</option>
+              <option value="MACHO">Macho</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="porte">Porte *</label>
+            <select id="porte" name="porte" required>
+              <option value="">Selecione...</option>
+              <option value="PEQUENO">Pequeno</option>
+              <option value="MEDIO">Médio</option>
+              <option value="GRANDE">Grande</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="idade">Idade *</label>
+            <input id="idade" name="idade" type="text" maxlength="40" placeholder="Ex.: 6 meses" required>
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="pesoKg">Peso (kg) *</label>
+            <input id="pesoKg" name="pesoKg" type="text" inputmode="decimal" maxlength="6" placeholder="Ex.: 5,2" required>
+          </div>
+          <div class="campo">
+            <label for="vacinacaoEmDia">Vacinação em dia? *</label>
+            <select id="vacinacaoEmDia" name="vacinacaoEmDia" required>
+              <option value="">Selecione...</option>
+              <option value="true">Sim</option>
+              <option value="false">Não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" name="observacoes" maxlength="500" placeholder="Condições específicas, medicações em uso, etc."></textarea>
+        </div>
+
+        <h2>Data do atendimento</h2>
+        <div class="campo">
+          <label for="data">Data *</label>
+          <input id="data" name="data" type="date" required>
+          <span class="dica" id="vagas-info" aria-live="polite">Não há atendimento aos domingos.</span>
+        </div>
+
+        <button type="submit" class="btn orange">Confirmar agendamento</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">ADS - grupo 7 2025 - Todos os direitos reservados.</footer>
+
+  <script src="/brain/app.js"></script>
+  <script src="/brain/agendamento.js"></script>
+</body>
+</html>

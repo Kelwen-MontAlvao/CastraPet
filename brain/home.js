@@ -1,0 +1,1 @@
+Castrapet.iniciar({ ativo: 'home' });

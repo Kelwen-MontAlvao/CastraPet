@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Serviço Social</title>
+  <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+  <header class="site-header" id="cabecalho"></header>
+
+  <main class="container narrow">
+    <div class="card">
+      <h1>Entrar</h1>
+      <p class="lead">Acesse com seu e-mail e senha.</p>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="username" maxlength="160" placeholder="seunome@exemplo.com" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" maxlength="72" required>
+        </div>
+        <button type="submit" class="btn orange block">Entrar</button>
+      </form>
+
+      <p class="small muted rodape-form">
+        Não possui cadastro? <a href="/skeleton/cadastro.html">Cadastre-se</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">ADS - grupo 7 2025 - Todos os direitos reservados.</footer>
+
+  <script src="/brain/app.js"></script>
+  <script src="/brain/login.js"></script>
+</body>
+</html>
