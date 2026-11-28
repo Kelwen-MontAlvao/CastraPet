@@ -1,31 +1,40 @@
-# Build a partir da RAIZ do repositório (o front-end fica fora de backend/ e é empacotado no JAR).
-# Imagens Red Hat (registry.redhat.io): requer `podman login registry.redhat.io` / `docker login registry.redhat.io`.
-# Em produção, fixe as imagens por digest (@sha256:...) após verificar a assinatura.
 
-FROM registry.redhat.io/ubi9/openjdk-21:latest AS build
+# Etapa 1: compilação com Maven e Java 21
+FROM maven:3.9.9-eclipse-temurin-21 AS build
 
-# O usuário padrão da imagem (185) não é root; COPY --chown cria os diretórios com permissão de escrita.
-COPY --chown=185:0 backend/pom.xml /tmp/src/backend/pom.xml
-WORKDIR /tmp/src/backend
+WORKDIR /workspace/backend
+
+COPY backend/pom.xml ./pom.xml
+
 RUN mvn -B -q dependency:go-offline
 
-COPY --chown=185:0 backend/src /tmp/src/backend/src
-COPY --chown=185:0 assets /tmp/src/assets
-COPY --chown=185:0 skeleton /tmp/src/skeleton
-COPY --chown=185:0 styles /tmp/src/styles
-COPY --chown=185:0 brain /tmp/src/brain
-RUN mvn -B -q package -DskipTests
+# Código do backend
+COPY backend/src ./src
 
-FROM registry.redhat.io/ubi9/openjdk-21-runtime:latest
+# Arquivos do frontend
+COPY assets /workspace/assets
+COPY skeleton /workspace/skeleton
+COPY styles /workspace/styles
+COPY brain /workspace/brain
 
-WORKDIR /deployments
-COPY --from=build --chown=185:0 /tmp/src/backend/target/castrapet.jar /deployments/castrapet.jar
+# Gera o JAR com o frontend empacotado
+RUN mvn -B -q clean package -DskipTests
 
-# Usuário não-root
-USER 185
+# Etapa 2: execução
+FROM eclipse-temurin:21-jre-jammy
+
+RUN groupadd --system app \
+    && useradd --system --uid 10001 --gid app --home-dir /app app
+
+WORKDIR /app
+
+COPY --from=build --chown=10001:app /workspace/backend/target/castrapet.jar /app/castrapet.jar
+
+USER 10001
+
 EXPOSE 8080
 
 ENV SPRING_PROFILES_ACTIVE=prod \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
 
-ENTRYPOINT ["java", "-jar", "/deployments/castrapet.jar"]
+ENTRYPOINT ["java", "-jar", "/app/castrapet.jar"]
